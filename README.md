@@ -21,6 +21,25 @@ evidence that a document may no longer be true about the code; it does not appro
 correction or publish one. A result is a reason to review the source, not permission for an
 agent to act on the proposed fix.
 
+## Relationship to Release-to-Learning Radar
+
+[Release-to-Learning Radar](https://github.com/julie-elkins/agent-assurance-harness/blob/main/docs/RELEASE_TO_LEARNING.md)
+is the intake and human-review layer for official-source changes and affected
+learning material. Driftwood is the offline evaluator and benchmark for whether
+documentation still matches the implementation.
+
+They are intentionally separate. The composed workflow is:
+
+1. The radar identifies a possible source or learning-content change.
+2. A human verifies the authoritative source and affected target.
+3. Driftwood evaluates documentation/code consistency.
+4. A human approves, defers, or rejects the update.
+
+This repository does not fetch provider releases or publish corrections, and
+the radar does not replace Driftwood's historical benchmark. The
+[public portfolio demonstration](https://julie-elkins.github.io/agent/release-to-learning-radar.html)
+shows how the two responsibilities fit together with synthetic data.
+
 **Status: stages 1 through 4 are built and measured. Stage 5 is deliberately not built.** The
 ground-truth miner, retrieval, the judge and the run-to-run null run all have numbers below.
 What none of them has is a win: every judge arm lost to a free floor, and that is reported here
